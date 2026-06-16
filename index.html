@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عدن إيتس | Aden Eats</title>
+    <meta name="description" content="تطبيق توصيل طعام لأفضل مطاعم عدن. إدارة عبدالله الحيدري.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="light-mode">
+    <!-- Welcome Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="welcome-content">
+            <h1 class="logo-text-splash">عدن إيتس <i class="fa-solid fa-utensils"></i></h1>
+            <p class="welcome-msg">أهلاً بك في أسرع وأفضل تطبيق لتوصيل الطعام في عدن</p>
+            <div class="loader"></div>
+            <p class="admin-credit">بإدارة: عبدالله الحيدري</p>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo-text" id="goHomeBtn" style="cursor: pointer;">عدن إيتس <i class="fa-solid fa-utensils"></i></h1>
+            
+            <div class="header-center">
+                <div class="datetime" id="datetimeDisplay">
+                    <i class="fa-regular fa-clock"></i> <span id="timeText">--:--</span> | <span id="dateText">--/--/----</span>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <button id="themeToggleBtn" class="theme-btn" title="تبديل المظهر">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="cartBtn" class="cart-btn" title="سلة المشتريات">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="mainContent">
+        
+        <!-- View 1: Restaurants List -->
+        <div id="homeView" class="view active">
+            <header class="hero">
+                <div class="hero-content">
+                    <h2>اطلب أكلتك المفضلة من أفضل مطاعم عدن</h2>
+                    <p>توصيل سريع • طعام ساخن • أسعار مناسبة</p>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchRes" placeholder="ابحث عن مطعم أو وجبة...">
+                    </div>
+                </div>
+            </header>
+
+            <section class="restaurants-section">
+                <div class="section-header">
+                    <h3 class="section-title">المطاعم المتوفرة</h3>
+                </div>
+                <div class="restaurants-grid" id="restaurantsGrid">
+                    <!-- Restaurant Cards will be injected here via JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- View 2: Restaurant Menu -->
+        <div id="menuView" class="view">
+            <button id="backToHomeBtn" class="back-btn"><i class="fa-solid fa-arrow-right"></i> عودة للمطاعم</button>
+            <div class="restaurant-header" id="resHeader">
+                <!-- Header details injected via JS -->
+            </div>
+            
+            <section class="menu-section">
+                <div class="menu-filters" id="menuFilters">
+                    <!-- Menu filters injected via JS (e.g., الكل, لحوم, دجاج, بحري) -->
+                </div>
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Menu items injected via JS -->
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Cart Sidebar / Modal Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>سلة المشتريات <i class="fa-solid fa-basket-shopping"></i></h2>
+            <button id="closeCartBtn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items injected via JS -->
+            <div class="empty-cart">
+                <i class="fa-solid fa-cart-plus"></i>
+                <p>سلتك فارغة، أضف بعض الوجبات اللذيذة!</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <span>الإجمالي:</span>
+                <span id="cartTotal" class="total-price">0 ريال</span>
+            </div>
+            <div class="checkout-form">
+                <h4 class="form-title">بيانات التوصيل</h4>
+                <input type="text" id="customerName" placeholder="الاسم الكريم" required>
+                <input type="tel" id="customerPhone" placeholder="رقم الهاتف للتواصل" required>
+                <input type="text" id="customerAddress" placeholder="العنوان التفصيلي (مثل: المنصورة، حي ريمي)" required>
+                
+                <h4 class="form-title" style="margin-top: 10px;">طريقة الدفع (لتأكيد الطلب)</h4>
+                <select id="paymentMethod" class="payment-select" required>
+                    <option value="" disabled selected>اختر طريقة الدفع...</option>
+                    <option value="نقداً (بيد العامل)">نقداً عند الاستلام (بيد العامل)</option>
+                    <option value="تحويل عبر الكريمي">تحويل عبر بنك الكريمي</option>
+                    <option value="تحويل عبر القطيبي">تحويل عبر بنك القطيبي</option>
+                </select>
+
+                <button type="button" id="getLocationBtn" class="location-btn" style="margin-top: 10px;">
+                    <i class="fa-solid fa-location-crosshairs"></i> تحديد موقعي الحالي تلقائياً
+                </button>
+                <small id="locationStatus" class="location-status"></small>
+
+                <button id="checkoutBtn" class="checkout-btn">
+                    إرسال الطلب عبر واتساب <i class="fa-brands fa-whatsapp"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <h3>عدن إيتس</h3>
+            <p>أفضل تطبيق لتوصيل الطعام من أشهر مطاعم عدن.</p>
+            <div class="admin-info">
+                <p><i class="fa-solid fa-user-tie"></i> إدارة وتطوير: <strong>عبدالله الحيدري</strong></p>
+                <p><i class="fa-brands fa-whatsapp"></i> للتواصل والدعم: <a href="https://wa.me/967778933892" target="_blank" dir="ltr">778933892</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">تمت الإضافة للسلة</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
