@@ -1,12 +1,12 @@
 /* ===== PREMIUM WOW UI ===== */
 
 :root {
-    /* Premium Golden/Orange Accents */
-    --primary: #f59e0b; 
-    --primary-hover: #d97706;
-    --primary-glow: rgba(245, 158, 11, 0.4);
+    /* Premium Food-App Accents (Vibrant Orange) */
+    --primary: #FF7A00; 
+    --primary-hover: #E66D00;
+    --primary-glow: rgba(255, 122, 0, 0.3);
     
-    --secondary: #ef4444; 
+    --secondary: #FF4757; 
     
     /* Light Theme (Ultra Modern) */
     --bg-color: #f8fafc;
@@ -38,7 +38,7 @@ body.dark-mode {
     --glass-border: rgba(255, 255, 255, 0.05);
     
     --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
-    --shadow-hover: 0 10px 40px rgba(245, 158, 11, 0.15); /* Gold glow */
+    --shadow-hover: 0 10px 40px rgba(255, 122, 0, 0.15); /* Orange glow */
 }
 
 * {
@@ -47,6 +47,27 @@ body.dark-mode {
     box-sizing: border-box;
     font-family: 'Tajawal', sans-serif;
     -webkit-tap-highlight-color: transparent;
+}
+
+i {
+    font-size: 1.25rem; /* Balanced professional size */
+    vertical-align: middle;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smooth elegant easing */
+}
+
+/* Professional Hover Interactions (Subtle Lift & Glow) */
+button:hover i, .stat-card:hover i, a:hover i, .theme-btn:hover i, .cart-btn:hover i {
+    transform: translateY(-2px); /* Elegant lift */
+    filter: drop-shadow(0 4px 8px var(--primary-glow));
+    color: var(--primary);
+}
+
+/* Preserve white color for primary/checkout buttons */
+button[style*="color: #fff"]:hover i,
+button[style*="color: white"]:hover i,
+.checkout-btn:hover i {
+    color: #ffffff;
+    filter: drop-shadow(0 4px 8px rgba(255, 255, 255, 0.3));
 }
 
 body {
@@ -214,6 +235,11 @@ body::before {
     font-weight: bold;
 }
 
+.cart-btn i {
+    font-size: 1.8rem;
+    color: var(--primary);
+}
+
 .theme-btn:hover, .cart-btn:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-hover);
@@ -357,94 +383,97 @@ body::before {
     border-radius: 10px;
 }
 
-/* Cinematic Restaurant Cards */
+/* Cinematic Restaurant Cards (With Cover Image) */
 .restaurants-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 30px;
+    justify-items: center;
 }
 
 .restaurant-card {
     position: relative;
+    width: 100%;
+    max-width: 320px;
     height: 320px;
-    border-radius: var(--border-radius);
+    border-radius: 20px;
     overflow: hidden;
     cursor: pointer;
     box-shadow: var(--shadow-soft);
     transition: var(--transition);
     background: var(--surface-color);
+    border: 1px solid var(--border-color);
 }
 
 .restaurant-card:hover {
-    transform: translateY(-10px) scale(1.02);
+    transform: translateY(-10px) scale(1.03);
     box-shadow: var(--shadow-hover);
+    border-color: var(--primary);
 }
 
 .res-img {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: 160px;
     object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.restaurant-card:hover .res-img {
-    transform: scale(1.1);
 }
 
 .res-overlay {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    padding: 25px;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    margin-top: -35px;
 }
 
 .res-logo-floating {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 60px;
-    height: 60px;
-    background: rgba(255,255,255,0.9);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: 5px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    padding: 4px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    margin-bottom: 10px;
+    border: 2px solid var(--primary);
+    overflow: hidden;
 }
 
 .res-logo-floating img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    border-radius: 10px;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .res-info h3 {
-    font-size: 1.8rem;
-    color: #ffffff;
+    font-size: 1.2rem;
+    color: var(--text-main);
     font-weight: 900;
-    margin-bottom: 5px;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    margin-bottom: 8px;
 }
 
 .res-meta {
     display: flex;
-    justify-content: space-between;
-    color: #cbd5e1;
-    font-size: 1rem;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
     font-weight: 600;
 }
 
 .res-meta p {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
 }
 
 .res-meta i {
     color: var(--primary);
+    font-size: 0.9rem;
 }
 
 /* Menu View - Sleek Header */
@@ -473,7 +502,7 @@ body::before {
 
 .restaurant-header {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     gap: 30px;
     margin-bottom: 40px;
     background: var(--surface-color);
@@ -483,36 +512,50 @@ body::before {
     border: 1px solid var(--border-color);
     position: relative;
     overflow: hidden;
+    min-height: 250px;
+}
+
+.restaurant-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);
+    z-index: 1;
 }
 
 .res-header-img {
-    width: 100px;
-    height: 100px;
-    border-radius: 20px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
     object-fit: cover;
-    box-shadow: var(--shadow-hover);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
     position: relative;
     z-index: 2;
+    border: 4px solid var(--surface-color);
+    background: #fff;
 }
 
 .res-header-info {
     position: relative;
     z-index: 2;
+    padding-bottom: 10px;
 }
 
 .res-header-info h2 {
-    font-size: 2.2rem;
-    color: var(--text-main);
-    margin-bottom: 5px;
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 8px;
     font-weight: 900;
     letter-spacing: -1px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
 
 .res-header-info p {
-    color: var(--text-muted);
+    color: #e2e8f0;
     font-size: 1.1rem;
     margin-bottom: 15px;
     font-weight: 600;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
 }
 
 .location-btn-header {
@@ -633,6 +676,16 @@ body::before {
     background: var(--text-main);
     color: var(--bg-color);
     transform: scale(1.1) rotate(90deg);
+}
+
+/* Food Image in Menu Items */
+.menu-item-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: var(--shadow-soft);
+    flex-shrink: 0;
 }
 
 /* Glassmorphism Cart Sidebar */
@@ -819,6 +872,17 @@ body::before {
 
 .total-price { color: var(--primary); }
 
+/* Checkout View container */
+.checkout-page-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--surface-color);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-hover);
+    border: 1px solid var(--border-color);
+}
+
 /* Premium Checkout Form */
 .checkout-form {
     display: flex;
@@ -834,11 +898,11 @@ body::before {
 }
 
 .checkout-form input, .payment-select {
-    padding: 18px 20px;
+    padding: 14px 16px;
     background: var(--surface-color);
     border: 2px solid var(--border-color);
-    border-radius: 16px;
-    font-size: 1.1rem;
+    border-radius: 14px;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--text-main);
     outline: none;
@@ -988,4 +1052,77 @@ body::before {
     .cart-sidebar { width: 100%; right: -100%; }
     .res-header-info h2 { font-size: 1.6rem; }
     .restaurant-header { flex-direction: column; text-align: center; }
+}
+
+/* Exchange Rates Banner */
+.exchange-rates-banner {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: var(--surface-color);
+    color: var(--text-main);
+    z-index: 998;
+    padding: 10px 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    font-size: 1.1rem;
+    border-bottom: 2px solid var(--primary);
+}
+
+body.dark-mode .exchange-rates-banner {
+    background: #1e293b;
+}
+
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr; /* To make marquee flow properly */
+}
+
+.ticker-move {
+    display: inline-block;
+    white-space: nowrap;
+    padding-right: 100%;
+    animation: ticker 30s linear infinite;
+}
+
+.ticker-item {
+    display: inline-block;
+    padding: 0 40px;
+    font-weight: 500;
+}
+
+@keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+}
+
+@media (max-width: 768px) {
+    .exchange-rates-banner {
+        top: 60px;
+        font-size: 1rem;
+    }
+}
+
+/* Locked Restaurant Card Overlay */
+.restaurant-card.locked {
+    position: relative;
+    pointer-events: none;
+    filter: grayscale(80%) brightness(60%);
+}
+
+.restaurant-card.locked::after {
+    content: '\f023';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    color: #fff;
+    z-index: 10;
+    text-shadow: 0 0 20px rgba(0,0,0,0.8);
 }

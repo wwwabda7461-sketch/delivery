@@ -1,5 +1,78 @@
 // --- Exhaustive Data: 6 Restaurants and Full Menus ---
-const restaurants = [
+
+// صور الطعام حسب التصنيف
+const foodImages = {
+    "لحوم": [
+        "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1610057099443-fde6c99a7675?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1602253057119-44d745d9b860?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=200&q=80"
+    ],
+    "دجاج": [
+        "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=200&q=80"
+    ],
+    "بحري": [
+        "https://images.unsplash.com/photo-1615141982883-c7da0e698b0b?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=200&q=80"
+    ],
+    "بروست": [
+        "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1585325701165-351af679e600?auto=format&fit=crop&w=200&q=80"
+    ],
+    "إيدامات": [
+        "https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=200&q=80"
+    ],
+    "يمني": [
+        "https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=200&q=80"
+    ],
+    "مشروبات": [
+        "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&w=200&q=80"
+    ],
+    "حلويات": [
+        "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=200&q=80"
+    ],
+    "مقبلات": [
+        "https://images.unsplash.com/photo-1541014741259-de529411b96a?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1576506542790-51244b486a6b?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=200&q=80"
+    ],
+    "أرز": [
+        "https://images.unsplash.com/photo-1596560548464-f010549b84d7?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?auto=format&fit=crop&w=200&q=80"
+    ],
+    "أطباق رئيسية": [
+        "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=200&q=80"
+    ],
+    "خبز": [
+        "https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=200&q=80"
+    ]
+};
+
+function getFoodImage(category, index) {
+    const images = foodImages[category] || foodImages["أطباق رئيسية"];
+    return images[index % images.length];
+}
+
+let restaurants = JSON.parse(localStorage.getItem('adeneats_restaurants')) || [
     {
         id: 1,
         name: "مطعم المراسيم",
@@ -269,17 +342,21 @@ let cart = [];
 let currentRestaurant = null;
 let currentCategory = 'الكل';
 let userLocationLink = '';
+let userDevicePreference = 'mobile'; // Default to mobile
 
 // --- DOM Elements ---
 const splashScreen = document.getElementById('splashScreen');
 const homeView = document.getElementById('homeView');
 const menuView = document.getElementById('menuView');
+const checkoutView = document.getElementById('checkoutView');
 const restaurantsGrid = document.getElementById('restaurantsGrid');
 const menuGrid = document.getElementById('menuGrid');
 const menuFilters = document.getElementById('menuFilters');
 const resHeader = document.getElementById('resHeader');
 const goHomeBtn = document.getElementById('goHomeBtn');
 const backToHomeBtn = document.getElementById('backToHomeBtn');
+const backToCartBtn = document.getElementById('backToCartBtn');
+const goToCheckoutBtn = document.getElementById('goToCheckoutBtn');
 
 const themeToggleBtn = document.getElementById('themeToggleBtn');
 const timeText = document.getElementById('timeText');
@@ -294,18 +371,80 @@ const cartCount = document.getElementById('cartCount');
 const cartTotal = document.getElementById('cartTotal');
 const checkoutBtn = document.getElementById('checkoutBtn');
 
+const customerNameInput = document.getElementById('customerName');
+const customerPhoneInput = document.getElementById('customerPhone');
+const customerAddressInput = document.getElementById('customerAddress');
+const paymentMethodSelect = document.getElementById('paymentMethod');
+
 const getLocationBtn = document.getElementById('getLocationBtn');
 const locationStatus = document.getElementById('locationStatus');
 
 const toast = document.getElementById('toast');
 const searchInput = document.getElementById('searchRes');
 
+const selectMobileBtn = document.getElementById('selectMobileBtn');
+const selectWebBtn = document.getElementById('selectWebBtn');
+
+// --- Validation Logic ---
+function validateCheckoutForm() {
+    const name = customerNameInput.value.trim();
+    const phone = customerPhoneInput.value.trim();
+    const address = customerAddressInput.value.trim();
+    const payment = paymentMethodSelect.value;
+    
+    if (name && phone && address && payment && userLocationLink) {
+        checkoutBtn.disabled = false;
+        checkoutBtn.style.opacity = '1';
+        checkoutBtn.style.cursor = 'pointer';
+    } else {
+        checkoutBtn.disabled = true;
+        checkoutBtn.style.opacity = '0.5';
+        checkoutBtn.style.cursor = 'not-allowed';
+    }
+}
+
 // --- Initialization ---
 document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
+    // Restrict name to Arabic/English letters and spaces only
+    customerNameInput.addEventListener('input', function() {
+        this.value = this.value.replace(/[^a-zA-Z\u0600-\u06FF\s]/g, '');
+        validateCheckoutForm();
+    });
+
+    // Restrict phone to numbers only
+    customerPhoneInput.addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+        validateCheckoutForm();
+    });
+
+    [customerAddressInput, paymentMethodSelect].forEach(el => {
+        el.addEventListener('input', validateCheckoutForm);
+        el.addEventListener('change', validateCheckoutForm);
+    });
+
+    const hideSplashScreen = () => {
         splashScreen.style.opacity = '0';
-        setTimeout(() => { splashScreen.style.visibility = 'hidden'; }, 800);
-    }, 2500);
+        setTimeout(() => { 
+            splashScreen.style.visibility = 'hidden'; 
+            document.getElementById('exchangeRatesBanner').style.display = 'block';
+            fetchAndDisplayExchangeRates();
+        }, 800);
+    };
+
+    if (selectMobileBtn && selectWebBtn) {
+        selectMobileBtn.addEventListener('click', () => {
+            userDevicePreference = 'mobile';
+            const grid = document.getElementById('restaurantsGrid');
+            if(grid) grid.style.gridTemplateColumns = '1fr';
+            hideSplashScreen();
+        });
+        selectWebBtn.addEventListener('click', () => {
+            userDevicePreference = 'web';
+            hideSplashScreen();
+        });
+    } else {
+        setTimeout(hideSplashScreen, 2500);
+    }
 
     const savedTheme = localStorage.getItem('adeneats_theme') || 'light';
     if (savedTheme === 'dark') {
@@ -333,6 +472,102 @@ function updateClock() {
     dateText.innerText = now.toLocaleDateString('ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' });
 }
 
+// --- Dynamic Exchange Rates ---
+async function fetchAndDisplayExchangeRates() {
+    try {
+        const response = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent('https://ye-rial.com/aden/'));
+        if (!response.ok) throw new Error('Network response error');
+        const data = await response.json();
+        
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(data.contents, 'text/html');
+        
+        let usdBuy = '1554', usdSell = '1562';
+        let sarBuy = '410', sarSell = '413';
+        let aedBuy = '...', aedSell = '...';
+
+        const rows = Array.from(doc.querySelectorAll('tr'));
+        rows.forEach(row => {
+            const text = row.innerText;
+            const cells = Array.from(row.querySelectorAll('td, th')).map(td => {
+                const val = td.innerText.trim().replace(/[^\d\.]/g, '');
+                return val ? Math.floor(parseFloat(val)).toString() : '';
+            });
+            const numbers = cells.filter(n => n.length >= 3);
+            if (numbers.length >= 2) {
+                if (text.includes('دولار')) {
+                    usdBuy = numbers[0];
+                    usdSell = numbers[1];
+                }
+                if (text.includes('سعودي')) {
+                    sarBuy = numbers[0];
+                    sarSell = numbers[1];
+                }
+                if (text.includes('اماراتي') || text.includes('إماراتي')) {
+                    aedBuy = numbers[0];
+                    aedSell = numbers[1];
+                }
+            }
+        });
+
+        const ticker = document.querySelector('.ticker');
+        if (ticker) {
+            ticker.innerHTML = `
+                <span class="ticker-item"><i class="fa-solid fa-money-bill-wave"></i> السعودي: شراء ${sarBuy} | بيع ${sarSell}</span>
+                <span class="ticker-item"><i class="fa-solid fa-dollar-sign"></i> الدولار: شراء ${usdBuy} | بيع ${usdSell}</span>
+                <span class="ticker-item"><i class="fa-solid fa-money-bill-wave"></i> السعودي: شراء ${sarBuy} | بيع ${sarSell}</span>
+                <span class="ticker-item"><i class="fa-solid fa-dollar-sign"></i> الدولار: شراء ${usdBuy} | بيع ${usdSell}</span>
+                <span class="ticker-item"><i class="fa-solid fa-money-bill-wave"></i> السعودي: شراء ${sarBuy} | بيع ${sarSell}</span>
+                <span class="ticker-item"><i class="fa-solid fa-dollar-sign"></i> الدولار: شراء ${usdBuy} | بيع ${usdSell}</span>
+            `;
+        }
+    } catch (error) {
+        console.error('Failed to fetch exchange rates:', error);
+    }
+}
+
+// --- Location & Time Estimation ---
+function estimateDeliveryTime(resLocation, customerArea) {
+    if (!resLocation || !customerArea) return "حدد منطقتك لحساب الوقت";
+    
+    let resArea = "";
+    if (resLocation.includes("المنصورة") || resLocation.includes("ريمي") || resLocation.includes("كالتكس")) resArea = "المنصورة";
+    else if (resLocation.includes("خورمكسر") || resLocation.includes("العريش") || resLocation.includes("اكتوبر")) resArea = "خورمكسر";
+    else if (resLocation.includes("كريتر") || resLocation.includes("الطويلة")) resArea = "كريتر";
+    else if (resLocation.includes("المعلا")) resArea = "المعلا";
+    else if (resLocation.includes("التواهي")) resArea = "التواهي";
+    else if (resLocation.includes("الشيخ عثمان") || resLocation.includes("الممدارة")) resArea = "الشيخ عثمان";
+    else if (resLocation.includes("إنماء")) resArea = "إنماء";
+    else if (resLocation.includes("الشعب")) resArea = "الشعب";
+    else if (resLocation.includes("البريقة") || resLocation.includes("صلاح الدين")) resArea = "البريقة";
+    else if (resLocation.includes("دار سعد")) resArea = "دار سعد";
+    else return "30 - 45 دقيقة"; 
+
+    if (resArea === customerArea) return "15 - 25 دقيقة";
+    
+    const map = {
+        "المنصورة": {"الشيخ عثمان": "20-30", "إنماء": "20-30", "خورمكسر": "30-40", "كريتر": "40-50", "المعلا": "35-45", "التواهي": "40-50", "الشعب": "35-45", "البريقة": "45-60"},
+        "خورمكسر": {"كريتر": "20-30", "المعلا": "20-30", "المنصورة": "30-40", "الشيخ عثمان": "35-45", "التواهي": "25-35", "إنماء": "40-50", "الشعب": "50-60", "البريقة": "60-70"},
+        "كريتر": {"المعلا": "15-25", "التواهي": "25-35", "خورمكسر": "20-30", "المنصورة": "40-50", "الشيخ عثمان": "45-55"},
+        "المعلا": {"كريتر": "15-25", "التواهي": "15-25", "خورمكسر": "20-30", "المنصورة": "35-45", "الشيخ عثمان": "40-50"}
+    };
+
+    if (map[resArea] && map[resArea][customerArea]) return map[resArea][customerArea] + " دقيقة";
+    if (map[customerArea] && map[customerArea][resArea]) return map[customerArea][resArea] + " دقيقة";
+
+    return "30 - 50 دقيقة";
+}
+
+if(document.getElementById('userAreaSelect')) {
+    const userAreaSelect = document.getElementById('userAreaSelect');
+    localStorage.removeItem('adeneats_userArea');
+    userAreaSelect.value = '';
+    userAreaSelect.addEventListener('change', (e) => {
+        localStorage.setItem('adeneats_userArea', e.target.value);
+        if(window.restaurants) renderRestaurants(restaurants);
+    });
+}
+
 // --- Render Functions ---
 function renderRestaurants(data) {
     restaurantsGrid.innerHTML = '';
@@ -341,6 +576,7 @@ function renderRestaurants(data) {
         return;
     }
     data.forEach(res => {
+        const estTime = estimateDeliveryTime(res.location, localStorage.getItem('adeneats_userArea') || '');
         const card = document.createElement('div');
         card.className = 'restaurant-card';
         card.innerHTML = `
@@ -353,6 +589,7 @@ function renderRestaurants(data) {
                     <h3>${res.name}</h3>
                     <div class="res-meta">
                         <p><i class="fa-solid fa-location-dot"></i> ${res.location}</p>
+                        <p><i class="fa-solid fa-clock"></i> ${estTime}</p>
                         <p><i class="fa-solid fa-star"></i> ${res.rating}</p>
                     </div>
                 </div>
@@ -367,8 +604,11 @@ function openRestaurantMenu(res) {
     currentRestaurant = res;
     currentCategory = 'الكل';
     homeView.classList.remove('active');
+    checkoutView.classList.remove('active');
     menuView.classList.add('active');
     window.scrollTo(0, 0);
+
+    resHeader.style.background = `url('${res.image}') center/cover no-repeat`;
 
     resHeader.innerHTML = `
         <img src="${res.logo}" class="res-header-img" alt="شعار ${res.name}">
@@ -408,18 +648,46 @@ function renderMenuGrid(items) {
         menuGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">لا توجد وجبات في هذا التصنيف.</p>';
         return;
     }
+    // حساب ترتيب الصور داخل كل تصنيف
+    const categoryCounters = {};
     items.forEach(item => {
+        const cartItem = cart.find(c => c.itemId === item.id && c.resId === currentRestaurant.id);
+        const qty = cartItem ? cartItem.qty : 0;
+        
+        // حساب رقم الصورة حسب التصنيف
+        if (!categoryCounters[item.category]) categoryCounters[item.category] = 0;
+        const imgIndex = categoryCounters[item.category];
+        categoryCounters[item.category]++;
+        const foodImg = getFoodImage(item.category, imgIndex);
+        
         const div = document.createElement('div');
         div.className = 'menu-item';
+        div.style.display = 'flex';
+        div.style.alignItems = 'center';
+        div.style.gap = '15px';
         div.innerHTML = `
-            <div class="item-details">
+            <img src="${foodImg}" alt="${item.name}" class="menu-item-img">
+            <div class="item-details" style="flex: 1;">
                 <h4>${item.name}</h4>
                 <p class="item-desc">${item.desc}</p>
                 <div class="item-price">${item.price.toLocaleString()} ريال</div>
             </div>
-            <button class="add-to-cart-btn" onclick="addToCart(${currentRestaurant.id}, ${item.id})" title="إضافة للسلة">
-                <i class="fa-solid fa-plus"></i>
-            </button>
+            ${qty > 0 ? `
+                <div class="cart-item-controls" style="flex-shrink: 0;">
+                    <button class="qty-btn" onclick="updateQtyFromMenu(${currentRestaurant.id}, ${item.id}, -1)">-</button>
+                    <span class="item-qty">${qty}</span>
+                    <button class="qty-btn" onclick="updateQtyFromMenu(${currentRestaurant.id}, ${item.id}, 1)">+</button>
+                </div>
+            ` : `
+                <div style="display:flex; flex-direction:column; gap:5px; flex-shrink:0;">
+                    <button class="add-to-cart-btn" onclick="addToCartFromMenu(${currentRestaurant.id}, ${item.id})" title="إضافة للسلة">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <button class="fav-btn" onclick="toggleFavorite(${currentRestaurant.id}, ${item.id})" title="إضافة للمفضلة" style="background:var(--surface-color); color:var(--secondary); border:1px solid var(--border-color); border-radius:50%; width:40px; height:40px; cursor:pointer;">
+                        <i class="fa-regular fa-heart" id="fav-icon-${item.id}"></i>
+                    </button>
+                </div>
+            `}
         `;
         menuGrid.appendChild(div);
     });
@@ -430,9 +698,42 @@ backToHomeBtn.addEventListener('click', goHome);
 goHomeBtn.addEventListener('click', goHome);
 function goHome() {
     menuView.classList.remove('active');
+    checkoutView.classList.remove('active');
     homeView.classList.add('active');
+    resHeader.style.background = '';
     window.scrollTo(0, 0);
+    
+    if(document.getElementById('userAreaSelect')) {
+        document.getElementById('userAreaSelect').value = '';
+        localStorage.removeItem('adeneats_userArea');
+        renderRestaurants(restaurants);
+    }
 }
+
+// --- Checkout Navigation ---
+goToCheckoutBtn.addEventListener('click', () => {
+    if (cart.length === 0) { alert('السلة فارغة! يرجى إضافة وجبات أولاً.'); return; }
+    closeCart();
+    homeView.classList.remove('active');
+    menuView.classList.remove('active');
+    checkoutView.classList.add('active');
+    window.scrollTo(0, 0);
+});
+
+backToCartBtn.addEventListener('click', () => {
+    checkoutView.classList.remove('active');
+    if (currentRestaurant) {
+        menuView.classList.add('active');
+    } else {
+        homeView.classList.add('active');
+    }
+    cartOverlay.classList.add('show'); 
+    cartSidebar.classList.add('open');
+});
+
+// Back to Restaurants button for admin
+const backToRestaurantsBtn = document.getElementById('backToRestaurantsBtn');
+backToRestaurantsBtn.addEventListener('click', goHome);
 
 // --- Search ---
 searchInput.addEventListener('input', (e) => {
@@ -454,6 +755,28 @@ window.addToCart = function(resId, itemId) {
     else { cart.push({ resId: res.id, resName: res.name, itemId: item.id, name: item.name, price: item.price, qty: 1 }); }
     updateCartUI();
     showToast(`تمت إضافة ${item.name} للسلة ✓`);
+};
+
+window.addToCartFromMenu = function(resId, itemId) {
+    addToCart(resId, itemId);
+    if (menuView.classList.contains('active')) {
+        renderMenuGrid(currentCategory === 'الكل' ? currentRestaurant.menu : currentRestaurant.menu.filter(i => i.category === currentCategory));
+    }
+};
+
+window.updateQtyFromMenu = function(resId, itemId, change) {
+    const existingIndex = cart.findIndex(c => c.itemId === itemId && c.resId === resId);
+    if (existingIndex !== -1) {
+        if (cart[existingIndex].qty + change > 0) {
+            cart[existingIndex].qty += change;
+        } else {
+            cart.splice(existingIndex, 1);
+        }
+        updateCartUI();
+        if (menuView.classList.contains('active')) {
+            renderMenuGrid(currentCategory === 'الكل' ? currentRestaurant.menu : currentRestaurant.menu.filter(i => i.category === currentCategory));
+        }
+    }
 };
 
 function updateCartUI() {
@@ -487,8 +810,17 @@ function updateCartUI() {
 window.updateQty = function(index, change) {
     if (cart[index].qty + change > 0) { cart[index].qty += change; } else { cart.splice(index, 1); }
     updateCartUI();
+    if (menuView.classList.contains('active') && currentRestaurant) {
+        renderMenuGrid(currentCategory === 'الكل' ? currentRestaurant.menu : currentRestaurant.menu.filter(i => i.category === currentCategory));
+    }
 };
-window.removeItem = function(index) { cart.splice(index, 1); updateCartUI(); };
+window.removeItem = function(index) { 
+    cart.splice(index, 1); 
+    updateCartUI(); 
+    if (menuView.classList.contains('active') && currentRestaurant) {
+        renderMenuGrid(currentCategory === 'الكل' ? currentRestaurant.menu : currentRestaurant.menu.filter(i => i.category === currentCategory));
+    }
+};
 
 // --- Cart UI Toggles ---
 cartBtn.addEventListener('click', () => { cartOverlay.classList.add('show'); cartSidebar.classList.add('open'); });
@@ -518,6 +850,7 @@ getLocationBtn.addEventListener('click', () => {
             getLocationBtn.style.background = 'rgba(16, 185, 129, 0.1)';
             getLocationBtn.style.color = '#10b981';
             getLocationBtn.style.borderColor = '#10b981';
+            validateCheckoutForm();
         },
         (error) => {
             locationStatus.innerText = "❌ تعذر تحديد الموقع. يرجى تشغيل GPS من إعدادات جهازك.";
@@ -539,17 +872,14 @@ function showToast(msg) {
 checkoutBtn.addEventListener('click', () => {
     if (cart.length === 0) { alert('السلة فارغة! يرجى إضافة وجبات أولاً.'); return; }
 
-    const name = document.getElementById('customerName').value.trim();
-    const phone = document.getElementById('customerPhone').value.trim();
-    const address = document.getElementById('customerAddress').value.trim();
-    const paymentMethod = document.getElementById('paymentMethod').value;
+    const name = customerNameInput.value.trim();
+    const phone = customerPhoneInput.value.trim();
+    const address = customerAddressInput.value.trim();
+    const paymentMethod = paymentMethodSelect.value;
+    const notesInput = document.getElementById('customerNotes');
+    const notes = notesInput ? notesInput.value.trim() : '';
 
-    if (!name || !phone || !address || !paymentMethod) {
-        alert('يرجى تعبئة جميع بيانات التوصيل واختيار طريقة الدفع.');
-        return;
-    }
-    if (!userLocationLink) {
-        alert('إلزامي: يرجى النقر على زر "تحديد موقعي الحالي تلقائياً" والموافقة على الصلاحية من إعدادات جهازك لتتمكن من إرسال الطلب.');
+    if (!name || !phone || !address || !paymentMethod || !userLocationLink) {
         return;
     }
 
@@ -570,9 +900,607 @@ checkoutBtn.addEventListener('click', () => {
     orderText += `👤 *الاسم:* ${name}\n`;
     orderText += `📞 *رقم التواصل:* ${phone}\n`;
     orderText += `📍 *العنوان:* ${address}\n`;
+    if (notes) {
+        orderText += `📝 *ملاحظات:* ${notes}\n`;
+    }
     orderText += `\n🗺️ *موقع الزبون:*\n${userLocationLink}\n`;
 
-    const whatsappNumber = '967778933892';
-    const encodedText = encodeURIComponent(orderText);
-    window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
+    // Generate Invoice HTML
+    const invoiceContent = document.getElementById('invoiceContent');
+    let invoiceHtml = `<strong>المطعم:</strong> ${restaurantName}<br><br>`;
+    cart.forEach(item => {
+        invoiceHtml += `🔸 ${item.name} × ${item.qty} = ${(item.price * item.qty).toLocaleString()} ريال<br>`;
+    });
+    invoiceHtml += `<hr><strong>الإجمالي:</strong> ${total.toLocaleString()} ريال<br>`;
+    invoiceHtml += `<strong>طريقة الدفع:</strong> ${paymentMethod}<br>`;
+    invoiceHtml += `<strong>الاسم:</strong> ${name}<br>`;
+    invoiceHtml += `<strong>العنوان:</strong> ${address}`;
+    invoiceContent.innerHTML = invoiceHtml;
+
+    // Show modal
+    document.getElementById('invoiceModal').style.display = 'flex';
+    
+    // Store orderText globally for confirmation button
+    window.currentOrderText = orderText;
+    window.currentTotal = total;
+    window.currentRestaurantName = restaurantName;
+    window.currentCustomerName = name;
+    window.currentCart = cart.slice();
+    window.currentOrderNumber = Date.now();
+    
+    // Reset stars
+    document.querySelectorAll('#ratingStars i').forEach(star => {
+        star.classList.remove('fa-solid');
+        star.classList.add('fa-regular');
+        star.style.color = 'var(--text-muted)';
+    });
+    window.currentRating = null;
 });
+
+// Rating logic
+document.querySelectorAll('#ratingStars i').forEach(star => {
+    star.addEventListener('click', function() {
+        const val = parseInt(this.getAttribute('data-val'));
+        window.currentRating = val;
+        document.querySelectorAll('#ratingStars i').forEach(s => {
+            if (parseInt(s.getAttribute('data-val')) <= val) {
+                s.classList.remove('fa-regular');
+                s.classList.add('fa-solid');
+                s.style.color = '#fbbf24';
+            } else {
+                s.classList.remove('fa-solid');
+                s.classList.add('fa-regular');
+                s.style.color = 'var(--text-muted)';
+            }
+        });
+    });
+});
+
+document.getElementById('confirmInvoiceBtn').addEventListener('click', () => {
+    let finalOrderText = window.currentOrderText;
+    if (window.currentRating) {
+        finalOrderText += `\n⭐ *تقييم الزبون للخدمة:* ${window.currentRating} نجوم\n`;
+    }
+    
+    // Save to admin local storage
+    let adminData = JSON.parse(localStorage.getItem('adeneats_admin')) || {
+        dailyOrders: 0, dailyIncome: 0, monthlyOrders: 0, monthlyIncome: 0, ordersHistory: []
+    };
+    adminData.dailyOrders++;
+    adminData.dailyIncome += window.currentTotal;
+    adminData.monthlyOrders++;
+    adminData.monthlyIncome += window.currentTotal;
+    adminData.ordersHistory.push({
+        id: window.currentOrderNumber, date: new Date().toLocaleString('ar-EG'),
+        restaurant: window.currentRestaurantName, customerName: window.currentCustomerName, total: window.currentTotal, status: 'مكتمل', items: window.currentCart
+    });
+    localStorage.setItem('adeneats_admin', JSON.stringify(adminData));
+
+    // Send WhatsApp
+    const encodedText = encodeURIComponent(finalOrderText);
+    const whatsappNumber = "967778933892";
+    if (userDevicePreference === 'mobile') {
+        window.location.href = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedText}`;
+    } else {
+        window.open(`https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedText}`, '_blank');
+    }
+    document.getElementById('invoiceModal').style.display = 'none';
+    
+    // Clear cart
+    cart = [];
+    updateCartUI();
+    goHome();
+});
+
+
+// --- Out of Hours Logic ---
+function checkOperatingHours() {
+    if (localStorage.getItem('isAdminLoggedIn') === 'true') return;
+    if (document.getElementById('adminView').classList.contains('active')) return;
+    if (document.getElementById('adminLoginForm').style.display === 'flex') return;
+
+    const now = new Date();
+    const hour = now.getHours();
+    
+    // من 12 منتصف الليل حتى 5 فجراً (0, 1, 2, 3, 4)
+    if (hour >= 0 && hour < 5) {
+        if (document.getElementById('homeView').classList.contains('active')) {
+            const grid = document.getElementById('restaurantsGrid');
+            if (grid) grid.style.display = ''; // Keep grid visible
+            
+            // Add lock class to all restaurant cards
+            document.querySelectorAll('.restaurant-card').forEach(card => card.classList.add('locked'));
+            
+            if (!document.getElementById('nightShiftBanner')) {
+                const banner = document.createElement('div');
+                banner.id = 'nightShiftBanner';
+                banner.style.cssText = 'background: var(--surface-color); padding: 40px 20px; text-align: center; border-radius: 20px; box-shadow: var(--shadow-soft); margin: 20px; border: 2px dashed var(--primary); grid-column: 1/-1;';
+                banner.innerHTML = `
+                    <i class="fa-solid fa-moon" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
+                    <h2 style="font-size: 2rem; margin-bottom: 15px; color: var(--text-main);">خدمة الطلبات الليلية</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 25px; color: var(--text-muted);">المطاعم مغلقة الآن. لكننا جاهزون لتوصيل طلباتكم الضرورية من أي صيدلية أو كافتيريا أو بقالة مفتوحة.</p>
+                    <button onclick="window.location.href='https://api.whatsapp.com/send?phone=967778933892&text=' + encodeURIComponent('مرحباً، أريد طلب بعض الأغراض (الطلبات الليلية): ')" style="background: #25D366; color: white; border: none; padding: 15px 30px; border-radius: 50px; font-size: 1.2rem; cursor: pointer; font-weight: bold; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);">
+                        <i class="fa-brands fa-whatsapp"></i> أرسل طلبك الآن عبر الواتساب
+                    </button>
+                `;
+                const section = document.querySelector('.restaurants-section');
+                if (section) section.insertBefore(banner, document.getElementById('restaurantsGrid'));
+            } else {
+                document.getElementById('nightShiftBanner').style.display = 'block';
+            }
+        }
+        
+        const closedView = document.getElementById('closedView');
+        if(closedView && closedView.classList.contains('active')) {
+            closedView.classList.remove('active');
+            document.getElementById('homeView').classList.add('active');
+        }
+    }
+    // من 5 فجراً حتى 6 صباحاً
+    else if (hour >= 5 && hour < 6) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        const closedView = document.getElementById('closedView');
+        if (closedView) {
+            closedView.innerHTML = `
+                <i class="fa-solid fa-bed" style="font-size: 5rem; color: var(--text-muted); margin-bottom: 20px;"></i>
+                <h2 style="font-size: 2.5rem; margin-bottom: 15px;">التطبيق مغلق حالياً</h2>
+                <p style="font-size: 1.5rem; margin-bottom: 30px;">نعتذر منكم، أوقات العمل الرسمية تبدأ من الساعة 6 صباحاً وحتى 12 منتصف الليل. (الطلبات الليلية تتوفر حتى 5 فجراً). نتمنى لكم وقتاً سعيداً!</p>
+                <div style="margin-top:40px;">
+                    <button onclick="document.getElementById('closedView').classList.remove('active'); document.getElementById('splashScreen').style.display='flex'; document.getElementById('loginSelection').style.display='none'; document.getElementById('adminLoginForm').style.display='flex';" style="background: transparent; color: var(--text-muted); border: none; cursor: pointer; text-decoration: underline;">دخول كمسؤول</button>
+                </div>
+            `;
+            closedView.classList.add('active');
+        }
+        const splash = document.getElementById('splashScreen');
+        if (splash) splash.style.display = 'none';
+    } 
+    // الأوقات العادية
+    else {
+        const grid = document.getElementById('restaurantsGrid');
+        if (grid) grid.style.display = ''; // Reset display
+        
+        // Remove lock class from all restaurant cards
+        document.querySelectorAll('.restaurant-card').forEach(card => card.classList.remove('locked'));
+
+        const nightBanner = document.getElementById('nightShiftBanner');
+        if (nightBanner) nightBanner.style.display = 'none';
+    }
+}
+setInterval(checkOperatingHours, 60000);
+setTimeout(checkOperatingHours, 500);
+
+// --- Login Logic ---
+if (document.getElementById('customerLoginBtn')) {
+    document.getElementById('customerLoginBtn').addEventListener('click', () => {
+        document.getElementById('loginSelection').style.display = 'none';
+        document.getElementById('deviceSelection').style.display = 'flex';
+    });
+
+    document.getElementById('adminLoginBtn').addEventListener('click', () => {
+        document.getElementById('loginSelection').style.display = 'none';
+        document.getElementById('adminLoginForm').style.display = 'flex';
+    });
+
+    document.getElementById('backToLoginSelection').addEventListener('click', () => {
+        document.getElementById('adminLoginForm').style.display = 'none';
+        document.getElementById('loginSelection').style.display = 'flex';
+    });
+
+    document.getElementById('adminSubmitBtn').addEventListener('click', () => {
+        const user = document.getElementById('adminUsername').value;
+        const pass = document.getElementById('adminPassword').value;
+        if (user === 'عبدالله' && pass === '778933892aa') {
+            document.getElementById('splashScreen').style.opacity = '0';
+            setTimeout(() => { 
+                document.getElementById('splashScreen').style.display = 'none'; 
+                document.getElementById('exchangeRatesBanner').style.display = 'block';
+            }, 800);
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('adminView').classList.add('active');
+            localStorage.setItem('isAdminLoggedIn', 'true');
+            renderAdminDashboard();
+        } else {
+            alert('بيانات الدخول خاطئة!');
+        }
+    });
+
+    document.getElementById('logoutAdminBtn').addEventListener('click', () => {
+        localStorage.removeItem('isAdminLoggedIn');
+        location.reload();
+    });
+}
+
+// --- Admin Dashboard Logic ---
+function renderAdminDashboard() {
+    let adminData = JSON.parse(localStorage.getItem('adeneats_admin')) || {
+        dailyOrders: 0,
+        dailyIncome: 0,
+        monthlyOrders: 0,
+        monthlyIncome: 0,
+        ordersHistory: [],
+        trash: []
+    };
+    if(!adminData.trash) adminData.trash = [];
+
+    document.getElementById('adminTotalOrdersDaily').innerText = adminData.dailyOrders;
+    document.getElementById('adminTotalIncomeDaily').innerText = adminData.dailyIncome.toLocaleString() + ' ريال';
+    document.getElementById('adminTotalOrdersMonthly').innerText = adminData.monthlyOrders;
+    document.getElementById('adminTotalIncomeMonthly').innerText = adminData.monthlyIncome.toLocaleString() + ' ريال';
+
+    const historyContainer = document.getElementById('adminOrdersHistory');
+    historyContainer.innerHTML = '';
+    
+    if (adminData.ordersHistory.length === 0) {
+        historyContainer.innerHTML = '<p>لا توجد طلبات سابقة.</p>';
+    } else {
+        // Reverse to show newest first
+        [...adminData.ordersHistory].reverse().forEach(order => {
+            const div = document.createElement('div');
+            div.style.background = 'var(--surface-color)';
+            div.style.padding = '15px';
+            div.style.borderRadius = '10px';
+            div.style.border = '1px solid var(--border-color)';
+            
+            div.innerHTML = `
+                <div style='display:flex; justify-content:space-between; margin-bottom:10px;'>
+                    <strong>${order.customerName} - ${order.restaurant}</strong>
+                    <span style='color: var(--primary)'>${order.total.toLocaleString()} ريال</span>
+                </div>
+                <p style='font-size:0.9rem; color:var(--text-muted)'>${order.date}</p>
+                <div style='margin-top:10px;'>
+                    ${order.status === 'مكتمل' ? 
+                        `<button onclick='cancelOrder("${order.id}")' style='background: var(--secondary); color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;'>إلغاء الطلب (مرتجع)</button>` : 
+                        `<span style='color: var(--secondary); font-weight:bold;'>تم إلغاء الطلب</span> <button onclick='deleteOrder("${order.id}")' style='background: #e74c3c; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; margin-right:10px;'><i class="fa-solid fa-trash"></i> حذف نهائي</button>`
+                    }
+                </div>
+            `;
+            historyContainer.appendChild(div);
+        });
+    }
+}
+
+window.cancelOrder = function(orderId) {
+    if(!confirm('هل تريد الحذف من القائمه؟ (نعم/لا)')) return;
+    
+    let adminData = JSON.parse(localStorage.getItem('adeneats_admin'));
+    if(!adminData) return;
+    
+    const orderIndex = adminData.ordersHistory.findIndex(o => o.id.toString() === orderId.toString());
+    if(orderIndex > -1 && adminData.ordersHistory[orderIndex].status === 'مكتمل') {
+        const order = adminData.ordersHistory[orderIndex];
+        order.status = 'ملغي';
+        
+        // Deduct from stats
+        adminData.dailyOrders = Math.max(0, adminData.dailyOrders - 1);
+        adminData.dailyIncome = Math.max(0, adminData.dailyIncome - order.total);
+        adminData.monthlyOrders = Math.max(0, adminData.monthlyOrders - 1);
+        adminData.monthlyIncome = Math.max(0, adminData.monthlyIncome - order.total);
+        
+        localStorage.setItem('adeneats_admin', JSON.stringify(adminData));
+        renderAdminDashboard();
+        alert('تم إلغاء الطلب وتصحيح الحسابات بنجاح.');
+    }
+};
+
+window.deleteOrder = function(orderId) {
+    if(!confirm('هل أنت متأكد من نقل هذا الطلب إلى سلة المحذوفات؟')) return;
+    let adminData = JSON.parse(localStorage.getItem('adeneats_admin'));
+    if(!adminData) return;
+    if(!adminData.trash) adminData.trash = [];
+    
+    const orderToTrash = adminData.ordersHistory.find(o => o.id.toString() === orderId.toString());
+    if(orderToTrash) {
+        adminData.trash.push(orderToTrash);
+    }
+    
+    adminData.ordersHistory = adminData.ordersHistory.filter(o => o.id.toString() !== orderId.toString());
+    localStorage.setItem('adeneats_admin', JSON.stringify(adminData));
+    renderAdminDashboard();
+    renderTrash();
+};
+
+if (document.getElementById('deleteAllCancelledBtn')) {
+    document.getElementById('deleteAllCancelledBtn').addEventListener('click', () => {
+        if(!confirm('هل أنت متأكد من نقل جميع الطلبات الملغية إلى سلة المحذوفات؟')) return;
+        let adminData = JSON.parse(localStorage.getItem('adeneats_admin'));
+        if(!adminData || !adminData.ordersHistory) return;
+        if(!adminData.trash) adminData.trash = [];
+        
+        const initialLength = adminData.ordersHistory.length;
+        const cancelledOrders = adminData.ordersHistory.filter(o => o.status === 'ملغي');
+        adminData.trash.push(...cancelledOrders);
+        
+        adminData.ordersHistory = adminData.ordersHistory.filter(o => o.status !== 'ملغي');
+        
+        if (adminData.ordersHistory.length === initialLength) {
+            alert('لا توجد طلبات ملغية لنقلها.');
+            return;
+        }
+        
+        localStorage.setItem('adeneats_admin', JSON.stringify(adminData));
+        renderAdminDashboard();
+        renderTrash();
+        alert('تم نقل جميع الطلبات الملغية إلى السلة بنجاح.');
+    });
+}
+
+if (document.getElementById('closeMonthBtn')) {
+    document.getElementById('closeMonthBtn').addEventListener('click', () => {
+        if(!confirm('هل أنت متأكد من إقفال الشهر؟ سيتم تصفير العدادات اليومية والشهرية.')) return;
+        let adminData = JSON.parse(localStorage.getItem('adeneats_admin'));
+        if(adminData) {
+            adminData.dailyOrders = 0;
+            adminData.dailyIncome = 0;
+            adminData.monthlyOrders = 0;
+            adminData.monthlyIncome = 0;
+            // Optionally we can save to an archive array here
+            localStorage.setItem('adeneats_admin', JSON.stringify(adminData));
+            renderAdminDashboard();
+            alert('تم تصفير العدادات وإقفال الشهر بنجاح.');
+        }
+    });
+}
+
+// ---------------- Favorites Logic Global ----------------
+window.toggleFavorite = function(resId, itemId) {
+    let favs = JSON.parse(localStorage.getItem('adeneats_favs')) || [];
+    const favId = resId + '-' + itemId;
+    const index = favs.indexOf(favId);
+    if(index > -1) {
+        favs.splice(index, 1);
+        showToast('تمت الإزالة من المفضلة');
+    } else {
+        favs.push(favId);
+        showToast('تمت الإضافة للمفضلة ❤️');
+    }
+    localStorage.setItem('adeneats_favs', JSON.stringify(favs));
+    
+    // Update icon if visible
+    const icon = document.getElementById('fav-icon-' + itemId);
+    if(icon) {
+        if(index > -1) {
+            icon.classList.remove('fa-solid');
+            icon.classList.add('fa-regular');
+        } else {
+            icon.classList.remove('fa-regular');
+            icon.classList.add('fa-solid');
+        }
+    }
+};
+
+const originalRenderMenuFilters = renderMenuFilters;
+renderMenuFilters = function(res) {
+    originalRenderMenuFilters(res);
+    const favBtn = document.createElement('button');
+    favBtn.className = 'filter-btn';
+    favBtn.innerText = '❤️ المفضلة';
+    favBtn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        favBtn.classList.add('active');
+        currentCategory = 'المفضلة';
+        
+        let favs = JSON.parse(localStorage.getItem('adeneats_favs')) || [];
+        const filteredItems = res.menu.filter(i => favs.includes(res.id + '-' + i.id));
+        renderMenuGrid(filteredItems);
+    });
+    document.getElementById('menuFilters').appendChild(favBtn);
+};
+
+
+// ---------------- Admin Menu Editor Logic ----------------
+function initAdminMenuEditor() {
+    const select = document.getElementById('adminRestaurantSelect');
+    const container = document.getElementById('adminMenuEditorContainer');
+    const addBtn = document.getElementById('adminAddNewMealBtn');
+    if(!select || !container || !addBtn) return;
+
+    // Populate select
+    select.innerHTML = '<option value="">اختر المطعم للتعديل...</option>';
+    restaurants.forEach(res => {
+        const opt = document.createElement('option');
+        opt.value = res.id;
+        opt.innerText = res.name;
+        select.appendChild(opt);
+    });
+
+    select.addEventListener('change', (e) => {
+        const resId = parseInt(e.target.value);
+        if(!resId) {
+            container.innerHTML = '';
+            addBtn.style.display = 'none';
+            return;
+        }
+        addBtn.style.display = 'block';
+        renderAdminMenuEditor(resId);
+    });
+
+    addBtn.addEventListener('click', () => {
+        const resId = parseInt(select.value);
+        if(!resId) return;
+        
+        const name = prompt('اسم الوجبة الجديدة:');
+        if(!name) return;
+        const category = prompt('تصنيف الوجبة (مثلاً: دجاج، لحوم، مشروبات):', 'أطباق رئيسية');
+        if(!category) return;
+        const price = prompt('سعر الوجبة (بالريال):', '1000');
+        if(!price || isNaN(price)) return;
+        const desc = prompt('وصف للوجبة (اختياري):', '');
+
+        const res = restaurants.find(r => r.id === resId);
+        const newMeal = {
+            id: Date.now(),
+            category: category,
+            name: name,
+            desc: desc || '',
+            price: parseInt(price)
+        };
+        res.menu.push(newMeal);
+        saveRestaurants();
+        renderAdminMenuEditor(resId);
+        alert('تمت الإضافة بنجاح!');
+    });
+}
+
+function renderAdminMenuEditor(resId) {
+    const container = document.getElementById('adminMenuEditorContainer');
+    const res = restaurants.find(r => r.id === resId);
+    if(!res) return;
+
+    container.innerHTML = '';
+    res.menu.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.style.background = 'var(--surface-color)';
+        div.style.padding = '15px';
+        div.style.borderRadius = '10px';
+        div.style.border = '1px solid var(--border-color)';
+        div.style.display = 'flex';
+        div.style.justifyContent = 'space-between';
+        div.style.alignItems = 'center';
+
+        div.innerHTML = `
+            <div>
+                <strong>${item.name}</strong> <span style="color:var(--text-muted); font-size:0.9rem;">(${item.category})</span>
+                <div style="color:var(--primary); font-weight:bold;">${item.price} ريال</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button onclick="editMeal(${resId}, ${item.id})" style="background:var(--primary); color:white; border:none; padding:5px 15px; border-radius:5px; cursor:pointer;">تعديل</button>
+                <button onclick="deleteMeal(${resId}, ${item.id})" style="background:var(--secondary); color:white; border:none; padding:5px 15px; border-radius:5px; cursor:pointer;">حذف</button>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+window.editMeal = function(resId, mealId) {
+    const res = restaurants.find(r => r.id === resId);
+    if(!res) return;
+    const meal = res.menu.find(m => m.id === mealId);
+    if(!meal) return;
+
+    const newPrice = prompt(`تعديل سعر (${meal.name}):`, meal.price);
+    if(newPrice && !isNaN(newPrice)) {
+        meal.price = parseInt(newPrice);
+        saveRestaurants();
+        renderAdminMenuEditor(resId);
+    }
+};
+
+window.deleteMeal = function(resId, mealId) {
+    if(!confirm('هل أنت متأكد من حذف هذه الوجبة نهائياً؟')) return;
+    const res = restaurants.find(r => r.id === resId);
+    if(!res) return;
+    res.menu = res.menu.filter(m => m.id !== mealId);
+    saveRestaurants();
+    renderAdminMenuEditor(resId);
+};
+
+function saveRestaurants() {
+    localStorage.setItem('adeneats_restaurants', JSON.stringify(restaurants));
+}
+
+// Hook initAdminMenuEditor into the admin login success
+const oldRenderAdminDashboard = renderAdminDashboard;
+renderAdminDashboard = function() {
+    oldRenderAdminDashboard();
+    initAdminMenuEditor();
+};
+
+// Force update logos to local images
+const localLogos = ['images (12).jpeg', 'تنزيل (9).png', 'images (13).jpeg', 'images (14).jpeg', 'images (15).jpeg', 'تنزيل (10).png'];
+restaurants.forEach((res, index) => { res.logo = localLogos[index % localLogos.length]; });
+localStorage.setItem('adeneats_restaurants', JSON.stringify(restaurants));
+// --- Detailed Stats ---
+window.showDetailedStats = function() {
+    let adminData = JSON.parse(localStorage.getItem('adeneats_admin'));
+    if (!adminData || !adminData.ordersHistory) {
+        alert("لا توجد بيانات متاحة حالياً.");
+        return;
+    }
+
+    const now = Date.now();
+    const oneDay = 24 * 60 * 60 * 1000;
+    const oneWeek = 7 * oneDay;
+    const oneMonth = 30 * oneDay;
+
+    let stats = {
+        day: { orders: 0, income: 0 },
+        week: { orders: 0, income: 0 },
+        month: { orders: 0, income: 0 },
+        restaurants: {}
+    };
+
+    adminData.ordersHistory.forEach(order => {
+        if (order.status !== 'مكتمل') return;
+        const orderTime = parseInt(order.id); 
+        if (isNaN(orderTime)) return;
+
+        const total = parseFloat(order.total) || 0;
+        
+        if (now - orderTime <= oneDay) {
+            stats.day.orders++;
+            stats.day.income += total;
+        }
+        if (now - orderTime <= oneWeek) {
+            stats.week.orders++;
+            stats.week.income += total;
+        }
+        if (now - orderTime <= oneMonth) {
+            stats.month.orders++;
+            stats.month.income += total;
+        }
+
+        if (!stats.restaurants[order.restaurant]) {
+            stats.restaurants[order.restaurant] = { name: order.restaurant, ordersCount: 0, totalIncome: 0 };
+        }
+        stats.restaurants[order.restaurant].ordersCount++;
+        stats.restaurants[order.restaurant].totalIncome += total;
+    });
+
+    const sortedRestaurants = Object.values(stats.restaurants).sort((a, b) => b.ordersCount - a.ordersCount);
+
+    let html = `
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:20px; text-align:center;">
+            <div style="background:var(--surface-color); padding:15px; border-radius:10px; border:1px solid var(--border-color);">
+                <h4 style="margin-bottom:10px;">اليوم (آخر 24 ساعة)</h4>
+                <p style="color:var(--primary); font-weight:bold; font-size:1.2rem;">${stats.day.orders} طلب</p>
+                <p style="color:#25D366; font-weight:bold; font-size:1.1rem;">${stats.day.income.toLocaleString()} ريال</p>
+            </div>
+            <div style="background:var(--surface-color); padding:15px; border-radius:10px; border:1px solid var(--border-color);">
+                <h4 style="margin-bottom:10px;">هذا الأسبوع (آخر 7 أيام)</h4>
+                <p style="color:var(--primary); font-weight:bold; font-size:1.2rem;">${stats.week.orders} طلب</p>
+                <p style="color:#25D366; font-weight:bold; font-size:1.1rem;">${stats.week.income.toLocaleString()} ريال</p>
+            </div>
+            <div style="background:var(--surface-color); padding:15px; border-radius:10px; border:1px solid var(--border-color);">
+                <h4 style="margin-bottom:10px;">هذا الشهر (آخر 30 يوم)</h4>
+                <p style="color:var(--primary); font-weight:bold; font-size:1.2rem;">${stats.month.orders} طلب</p>
+                <p style="color:#25D366; font-weight:bold; font-size:1.1rem;">${stats.month.income.toLocaleString()} ريال</p>
+            </div>
+        </div>
+        
+        <h3 style="margin-bottom:15px; color:var(--text-main);"><i class="fa-solid fa-ranking-star"></i> المطاعم الأكثر طلباً (خلال هذه الفترة):</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+    `;
+
+    if (sortedRestaurants.length === 0) {
+        html += `<p style="text-align:center; color:var(--text-muted);">لا توجد طلبات مكتملة لعرض تفاصيلها.</p>`;
+    } else {
+        sortedRestaurants.forEach((r, idx) => {
+            html += `
+                <div style="background:var(--surface-color); padding:15px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; border:1px solid var(--border-color);">
+                    <div>
+                        <strong style="color:var(--text-main); font-size:1.1rem;">${idx + 1}. ${r.name}</strong>
+                    </div>
+                    <div style="text-align:left;">
+                        <span style="display:block; color:var(--primary); font-weight:bold; margin-bottom:5px;">${r.ordersCount} طلبات</span>
+                        <span style="display:block; color:#25D366; font-size:1rem; font-weight:bold;">${r.totalIncome.toLocaleString()} ريال</span>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    html += `</div>`;
+    document.getElementById('detailedStatsContent').innerHTML = html;
+    document.getElementById('detailedStatsModal').style.display = 'flex';
+};
+
